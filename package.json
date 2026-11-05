@@ -1,0 +1,37 @@
+{
+  "name": "we-have-it-at-home",
+  "version": "0.1.0",
+  "description": "Finds dependencies in your package.json that do the same job. Mom said we have date-fns at home.",
+  "type": "module",
+  "bin": {
+    "we-have-it-at-home": "cli.js"
+  },
+  "files": [
+    "cli.js",
+    "categories.json"
+  ],
+  "scripts": {
+    "start": "node cli.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "dependencies",
+    "duplicates",
+    "package.json",
+    "lockfile",
+    "bundle-size",
+    "cli",
+    "lint"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NicolasPazz/we-have-it-at-home.git"
+  },
+  "homepage": "https://github.com/NicolasPazz/we-have-it-at-home#readme",
+  "bugs": "https://github.com/NicolasPazz/we-have-it-at-home/issues",
+  "author": "NicolasPazz",
+  "license": "MIT"
+}
