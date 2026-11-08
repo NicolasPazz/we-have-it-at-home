@@ -1,0 +1,77 @@
+[
+  {
+    "name": "dates",
+    "packages": ["moment", "dayjs", "date-fns", "luxon", "@js-temporal/polyfill", "temporal-polyfill"],
+    "quip": "All these calendars and still no plans for the weekend."
+  },
+  {
+    "name": "http",
+    "packages": ["axios", "ky", "got", "node-fetch", "superagent", "undici", "cross-fetch", "isomorphic-fetch", "ofetch", "wretch", "needle", "request"],
+    "quip": "fetch() is right there. Crying."
+  },
+  {
+    "name": "validation",
+    "packages": ["zod", "yup", "joi", "@hapi/joi", "valibot", "superstruct", "@sinclair/typebox", "arktype", "class-validator", "io-ts"],
+    "quip": "Two bouncers checking the same ID."
+  },
+  {
+    "name": "utils",
+    "packages": ["lodash", "lodash-es", "underscore", "ramda", "remeda", "radash", "es-toolkit"],
+    "quip": "Same 300 helpers, imported twice."
+  },
+  {
+    "name": "ids",
+    "packages": ["uuid", "nanoid", "cuid", "@paralleldrive/cuid2", "ulid", "shortid", "short-uuid", "hyperid"],
+    "quip": "Every row deserves an ID. Not every ID deserves a library."
+  },
+  {
+    "name": "test runner",
+    "packages": ["jest", "vitest", "mocha", "ava", "jasmine", "tap", "uvu"],
+    "quip": "Twice the config, same flaky test."
+  },
+  {
+    "name": "e2e",
+    "packages": ["cypress", ["@playwright/test", "playwright", "playwright-core"], ["puppeteer", "puppeteer-core"], "nightwatch", "webdriverio", "testcafe", "selenium-webdriver"],
+    "quip": "Two robots clicking the same login button."
+  },
+  {
+    "name": "state",
+    "packages": [["@reduxjs/toolkit", "redux", "react-redux"], "zustand", "jotai", "recoil", ["mobx", "mobx-react", "mobx-react-lite"], "valtio", "effector", ["nanostores", "@nanostores/react"], "@legendapp/state"],
+    "quip": "Two sources of truth. Neither one is telling it."
+  },
+  {
+    "name": "server state",
+    "packages": ["@tanstack/react-query", "react-query", "swr"],
+    "quip": "Two caches, both stale, both confident."
+  },
+  {
+    "name": "graphql",
+    "packages": ["@apollo/client", ["urql", "@urql/core"], "graphql-request", ["relay-runtime", "react-relay"], "graphql-hooks"],
+    "quip": "Two clients asking for the same three fields."
+  },
+  {
+    "name": "css-in-js",
+    "packages": ["styled-components", "@emotion/*", "@stitches/react", "goober", "@vanilla-extract/css", "styled-jsx", "@linaria/core"],
+    "quip": "Your styles have two parents and a custody schedule."
+  },
+  {
+    "name": "ui kit",
+    "packages": ["@mui/material", "@material-ui/core", "antd", "@chakra-ui/react", "@mantine/core", "react-bootstrap", "semantic-ui-react", "@nextui-org/react", "@heroui/react", "primereact", ["@fluentui/react-components", "@fluentui/react"], "@blueprintjs/core", "rsuite"],
+    "quip": "Two design systems. Your buttons are having an identity crisis."
+  },
+  {
+    "name": "icons",
+    "packages": ["react-icons", "lucide-react", "@heroicons/react", "@fortawesome/*", "@mui/icons-material", "@tabler/icons-react", "@phosphor-icons/react", "phosphor-react", "react-feather", "@radix-ui/react-icons", "@iconify/react", "@ant-design/icons", "bootstrap-icons", "ionicons"],
+    "quip": "Thousands of icons installed. You use twelve."
+  },
+  {
+    "name": "css framework",
+    "packages": ["bootstrap", "tailwindcss", "bulma", "foundation-sites", "@picocss/pico", "materialize-css", "uikit"],
+    "quip": "Two CSS frameworks, one <div>, zero peace."
+  },
+  {
+    "name": "preprocessor",
+    "packages": ["sass", "node-sass", "sass-embedded", "less", "stylus"],
+    "quip": "Pick one. If it's node-sass, pick again."
+  }
+]
