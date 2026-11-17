@@ -73,5 +73,330 @@
     "name": "preprocessor",
     "packages": ["sass", "node-sass", "sass-embedded", "less", "stylus"],
     "quip": "Pick one. If it's node-sass, pick again."
+  },
+  {
+    "name": "animation",
+    "packages": ["framer-motion", "motion", ["react-spring", "@react-spring/web"], "gsap", "animejs", "@formkit/auto-animate"],
+    "quip": "Two animation libraries and the modal still just appears."
+  },
+  {
+    "name": "charts",
+    "packages": [["chart.js", "react-chartjs-2"], "recharts", ["echarts", "echarts-for-react"], ["apexcharts", "react-apexcharts"], ["highcharts", "highcharts-react-official"], "@nivo/*", "victory", "@visx/*", ["plotly.js", "plotly.js-dist", "plotly.js-dist-min", "react-plotly.js"], "@mui/x-charts", "chartist"],
+    "quip": "Two chart libraries drawing the same line going up."
+  },
+  {
+    "name": "forms",
+    "packages": ["react-hook-form", "formik", ["react-final-form", "final-form"], "@tanstack/react-form", "@conform-to/react", "redux-form"],
+    "quip": "Two form libraries and the submit button still double-posts."
+  },
+  {
+    "name": "router",
+    "packages": [["react-router", "react-router-dom"], "@tanstack/react-router", "wouter", "@reach/router"],
+    "quip": "Two routers. Every URL is a coin toss."
+  },
+  {
+    "name": "orm",
+    "packages": [["prisma", "@prisma/client"], "typeorm", "sequelize", "drizzle-orm", "knex", "kysely", "@mikro-orm/*"],
+    "quip": "Two ORMs telling two different lies about the same table."
+  },
+  {
+    "name": "postgres",
+    "packages": ["pg", "postgres", "pg-promise", "@neondatabase/serverless", "@vercel/postgres"],
+    "quip": "Two drivers, one database, a lot of open connections."
+  },
+  {
+    "name": "mysql",
+    "packages": ["mysql", "mysql2"],
+    "quip": "mysql2 is the sequel. You can stop watching the first one."
+  },
+  {
+    "name": "sqlite",
+    "packages": ["sqlite3", "better-sqlite3", "@libsql/client"],
+    "quip": "Two ways to open the same tiny file."
+  },
+  {
+    "name": "redis",
+    "packages": ["redis", "ioredis"],
+    "quip": "Two clients, one cache, double the reconnect logs."
+  },
+  {
+    "name": "server",
+    "packages": ["express", "fastify", "koa", ["@hapi/hapi", "hapi"], "restify", "polka", "hono", "h3", "elysia"],
+    "quip": "Two frameworks fighting over port 3000."
+  },
+  {
+    "name": "env",
+    "packages": ["dotenv", "dotenv-flow", "dotenv-safe", "env-cmd", "@dotenvx/dotenvx"],
+    "quip": "Your .env gets loaded twice, just to be sure."
+  },
+  {
+    "name": "cli args",
+    "packages": ["commander", "yargs", "minimist", "meow", "cac", "arg", "sade", "mri", "citty", "@oclif/core"],
+    "quip": "Two parsers arguing about your arguments."
+  },
+  {
+    "name": "term colors",
+    "packages": ["chalk", "kleur", "picocolors", "colors", "colorette", "ansi-colors", "cli-color", "yoctocolors", "kolorist"],
+    "quip": "Your logs are colorful enough."
+  },
+  {
+    "name": "prompts",
+    "packages": [["inquirer", "@inquirer/prompts"], "prompts", "enquirer", "@clack/prompts", "readline-sync"],
+    "quip": "Two ways to ask the user the same question."
+  },
+  {
+    "name": "logging",
+    "packages": ["winston", "pino", "bunyan", "log4js", "loglevel", "signale", "consola", "tslog"],
+    "quip": "Every error gets logged twice and read zero times."
+  },
+  {
+    "name": "markdown",
+    "packages": ["marked", "markdown-it", "showdown", "micromark", "snarkdown", "commonmark", "markdown-to-jsx", ["remark", "remark-parse", "react-markdown"]],
+    "quip": "Your README renders twice. Differently."
+  },
+  {
+    "name": "sanitize",
+    "packages": [["dompurify", "isomorphic-dompurify"], "sanitize-html", "xss"],
+    "quip": "Washing the same HTML twice."
+  },
+  {
+    "name": "fake dom",
+    "packages": [["jsdom", "jest-environment-jsdom", "global-jsdom"], ["happy-dom", "@happy-dom/global-registrator"]],
+    "quip": "Two fake browsers. The real one still disagrees."
+  },
+  {
+    "name": "yaml",
+    "packages": ["yaml", "js-yaml"],
+    "quip": "Two YAML parsers. The indentation is still wrong."
+  },
+  {
+    "name": "csv",
+    "packages": ["papaparse", ["csv-parse", "csv"], ["fast-csv", "@fast-csv/parse"], "csvtojson", "csv-parser"],
+    "quip": "Commas are hard, apparently."
+  },
+  {
+    "name": "excel",
+    "packages": ["xlsx", "exceljs", "xlsx-populate", "node-xlsx"],
+    "quip": "Two Excel libraries. The client still wants a PDF."
+  },
+  {
+    "name": "pdf",
+    "packages": ["jspdf", "pdfkit", "pdfmake", "@react-pdf/renderer", "pdf-lib"],
+    "quip": "Two PDF libraries. The client wants it in Excel."
+  },
+  {
+    "name": "images",
+    "packages": ["sharp", "jimp", "gm"],
+    "quip": "Two image libraries resizing the same avatar."
+  },
+  {
+    "name": "passwords",
+    "packages": ["bcrypt", "bcryptjs", "argon2", "@node-rs/bcrypt", "@node-rs/argon2"],
+    "quip": "One for prod, one for when it didn't compile on Windows."
+  },
+  {
+    "name": "jwt",
+    "packages": ["jsonwebtoken", "jose", "jsrsasign", "fast-jwt"],
+    "quip": "Two ways to sign a token you'll keep in localStorage anyway."
+  },
+  {
+    "name": "auth",
+    "packages": ["passport", ["next-auth", "@auth/core"], "better-auth", "lucia", "@clerk/*", ["@auth0/*", "auth0"]],
+    "quip": "Twice the ways to get logged out."
+  },
+  {
+    "name": "email",
+    "packages": ["nodemailer", "@sendgrid/mail", "resend", "postmark", "mailgun.js", "mailgun-js"],
+    "quip": "Two ways to land in spam."
+  },
+  {
+    "name": "queues",
+    "packages": ["bull", "bullmq", "bee-queue", "agenda", "kue", "pg-boss"],
+    "quip": "Your background jobs now have two bosses."
+  },
+  {
+    "name": "cron",
+    "packages": ["node-cron", "cron", "node-schedule", "croner", "toad-scheduler"],
+    "quip": "Two schedulers. Midnight is going to be loud."
+  },
+  {
+    "name": "websockets",
+    "packages": [["socket.io", "socket.io-client"], "ws", ["sockjs", "sockjs-client"], "primus"],
+    "quip": "Two sockets, twice the reconnect storms."
+  },
+  {
+    "name": "i18n",
+    "packages": [["i18next", "react-i18next", "next-i18next"], ["react-intl", "@formatjs/intl"], "next-intl", "vue-i18n", "@lingui/*", "node-polyglot", "rosetta"],
+    "quip": "Now even your translations need translating."
+  },
+  {
+    "name": "bundler",
+    "packages": ["webpack", "parcel", "vite", "@rspack/core", "tsup", "microbundle", "@vercel/ncc", "unbuild", "tsdown", "react-scripts"],
+    "quip": "Your build is now a group project."
+  },
+  {
+    "name": "linter",
+    "packages": ["eslint", "@biomejs/biome", "standard", "xo", "tslint", "jshint"],
+    "quip": "Both are yelling, both are right, nobody is listening."
+  },
+  {
+    "name": "formatter",
+    "packages": ["prettier", "@biomejs/biome", "dprint", "js-beautify"],
+    "quip": "Two formatters taking turns rewriting the same line."
+  },
+  {
+    "name": "ts runner",
+    "packages": ["ts-node", "tsx", "esno", "@swc-node/register", "@esbuild-kit/esm-loader"],
+    "quip": "Node runs .ts files by itself now. Just saying."
+  },
+  {
+    "name": "restarter",
+    "packages": ["nodemon", "node-dev", "ts-node-dev"],
+    "quip": "node --watch is built in. Has been for a while."
+  },
+  {
+    "name": "git hooks",
+    "packages": ["husky", ["lefthook", "@evilmartians/lefthook"], "simple-git-hooks", "pre-commit", "yorkie"],
+    "quip": "Two hook managers fighting over .git/hooks. Nobody commits."
+  },
+  {
+    "name": "http mocks",
+    "packages": ["nock", "msw", "fetch-mock", "axios-mock-adapter", "jest-fetch-mock"],
+    "quip": "Two fake APIs to test one real bug."
+  },
+  {
+    "name": "fake data",
+    "packages": ["@faker-js/faker", "faker", "chance", "casual", "@ngneat/falso"],
+    "quip": "Even your fake users have duplicates."
+  },
+  {
+    "name": "deep clone",
+    "packages": ["lodash.clonedeep", "clone", "clone-deep", "rfdc", "klona", "fast-copy"],
+    "quip": "structuredClone() is built in. Since Node 17."
+  },
+  {
+    "name": "deep equal",
+    "packages": ["fast-deep-equal", "deep-equal", "lodash.isequal", "dequal", "fast-equals", "react-fast-compare"],
+    "quip": "Are these two libraries equal? Deeply."
+  },
+  {
+    "name": "classnames",
+    "packages": ["classnames", "clsx", "classcat", "obj-str"],
+    "quip": "Two ways to join strings with a space."
+  },
+  {
+    "name": "query string",
+    "packages": ["qs", "query-string", "querystringify", "querystring"],
+    "quip": "URLSearchParams wants its job back."
+  },
+  {
+    "name": "glob",
+    "packages": ["glob", "fast-glob", "globby", "tiny-glob", "tinyglobby"],
+    "quip": "Two ways to find the same *.js files."
+  },
+  {
+    "name": "rm -rf",
+    "packages": ["rimraf", ["del", "del-cli"]],
+    "quip": "fs.rm(path, { recursive: true }) says hi."
+  },
+  {
+    "name": "mkdir -p",
+    "packages": ["mkdirp", "make-dir"],
+    "quip": "fs.mkdir has had { recursive: true } since 2018."
+  },
+  {
+    "name": "debounce",
+    "packages": [["lodash.debounce", "lodash.throttle"], "debounce", "throttle-debounce", "just-debounce-it", "p-debounce", "use-debounce"],
+    "quip": "Debouncing the decision of which debounce to use."
+  },
+  {
+    "name": "decimals",
+    "packages": ["decimal.js", "decimal.js-light", "big.js", "bignumber.js", "dinero.js", "currency.js"],
+    "quip": "0.1 + 0.2, solved several different ways."
+  },
+  {
+    "name": "drag and drop",
+    "packages": ["react-beautiful-dnd", "@hello-pangea/dnd", ["react-dnd", "react-dnd-html5-backend"], "@dnd-kit/*", ["sortablejs", "react-sortablejs"], "dragula"],
+    "quip": "Cards still land in the wrong column."
+  },
+  {
+    "name": "toasts",
+    "packages": ["react-toastify", "react-hot-toast", "sonner", "notistack", "toastr"],
+    "quip": "Your success message now pops up in stereo."
+  },
+  {
+    "name": "date pickers",
+    "packages": ["react-datepicker", "react-day-picker", "@mui/x-date-pickers", ["flatpickr", "react-flatpickr"], "pikaday", "react-dates"],
+    "quip": "Two calendars popping up for one birthday field."
+  },
+  {
+    "name": "rich text",
+    "packages": ["draft-js", ["slate", "slate-react"], "@tiptap/*", ["quill", "react-quill", "react-quill-new"], ["lexical", "@lexical/*"], ["ckeditor5", "@ckeditor/*"], ["tinymce", "@tinymce/tinymce-react"], "@editorjs/*"],
+    "quip": "Two editors and people still paste from Word."
+  },
+  {
+    "name": "maps",
+    "packages": [["leaflet", "react-leaflet"], "mapbox-gl", "maplibre-gl", ["@react-google-maps/api", "@vis.gl/react-google-maps", "@googlemaps/js-api-loader", "google-map-react"], "ol"],
+    "quip": "Two maps, same 'you are here'."
+  },
+  {
+    "name": "virtual lists",
+    "packages": ["react-window", "react-virtualized", "@tanstack/react-virtual", "react-virtuoso"],
+    "quip": "Two ways to not render 10,000 rows."
+  },
+  {
+    "name": "carousels",
+    "packages": ["swiper", ["react-slick", "slick-carousel"], ["embla-carousel", "embla-carousel-react"], "keen-slider", ["@splidejs/splide", "@splidejs/react-splide"], "flickity", "@glidejs/glide"],
+    "quip": "Nobody clicks past slide one anyway."
+  },
+  {
+    "name": "jquery",
+    "packages": ["jquery", "zepto", "cash-dom", "umbrellajs"],
+    "quip": "It's 2011 in here."
+  },
+  {
+    "name": "aws sdk",
+    "packages": ["aws-sdk", "@aws-sdk/*"],
+    "quip": "v2 retired in 2025 and still lives here rent-free."
+  },
+  {
+    "name": "vue state",
+    "packages": ["vuex", "pinia"],
+    "quip": "Pinia moved in. Somebody tell Vuex."
+  },
+  {
+    "name": "supabase auth",
+    "packages": [["@supabase/auth-helpers-nextjs", "@supabase/auth-helpers-react", "@supabase/auth-helpers-sveltekit", "@supabase/auth-helpers-remix", "@supabase/auth-helpers-shared"], "@supabase/ssr"],
+    "quip": "auth-helpers is deprecated. @supabase/ssr is the new roommate."
+  },
+  {
+    "name": "templates",
+    "packages": ["ejs", "pug", "jade", ["handlebars", "express-handlebars", "hbs"], "nunjucks", "mustache", "eta", "liquidjs"],
+    "quip": "Two template engines. Your HTML has trust issues."
+  },
+  {
+    "name": "error tracking",
+    "packages": ["@sentry/*", "@bugsnag/*", "rollbar", "@honeybadger-io/*", "raygun"],
+    "quip": "Every crash now gets a second opinion."
+  },
+  {
+    "name": "shell",
+    "packages": ["execa", "shelljs", "zx", "cross-spawn"],
+    "quip": "Two ways to run a shell command. Both break on Windows."
+  },
+  {
+    "name": "hashing",
+    "packages": ["crypto-js", "md5", "js-md5", "js-sha256", "sha.js", "hash.js"],
+    "quip": "node:crypto does all of this, and it's already installed."
+  },
+  {
+    "name": "open browser",
+    "packages": ["open", "opn"],
+    "quip": "Same package, before and after the rename."
+  },
+  {
+    "name": "fuzzy search",
+    "packages": ["fuse.js", "flexsearch", "lunr", "minisearch", "match-sorter", "fuzzysort"],
+    "quip": "Two search libraries and you still use Ctrl+F."
   }
 ]
