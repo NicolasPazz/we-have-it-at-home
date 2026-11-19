@@ -1,16 +1,18 @@
 #!/usr/bin/env node
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
 import { join, resolve, basename } from 'node:path'
 
 const usage = `Usage: we-have-it-at-home [folder]
 
 Reads folder/package.json (default: the current folder) and lists the
 dependencies that do the same job as one you already have.
+Also complains about lockfiles from different package managers.
 Exits with 1 when it finds something, so it works in CI too.
 
   -h, --help      show this
   -v, --version   show the version`
 
+const LOCKS = { 'package-lock.json': 'npm', 'npm-shrinkwrap.json': 'npm', 'yarn.lock': 'yarn', 'pnpm-lock.yaml': 'pnpm', 'bun.lock': 'bun', 'bun.lockb': 'bun' }
 
 const read = file => JSON.parse(readFileSync(file, 'utf8').replace(/^﻿/, ''))
 const here = new URL('.', import.meta.url)
@@ -62,6 +64,8 @@ function main(args) {
     const hits = c.packages.map(p => [].concat(p).filter(has).join(' + ')).filter(Boolean)
     if (hits.length > 1) found.push({ name: c.name, hits, quip: c.quip })
   }
+  const locks = Object.keys(LOCKS).filter(f => existsSync(join(dir, f)))
+  if (new Set(locks.map(f => LOCKS[f])).size > 1) found.push({ name: 'lockfiles', hits: locks, quip: 'Two package managers, one node_modules, no idea which one is real.' })
 
   const name = typeof pkg.name === 'string' && pkg.name ? pkg.name : basename(dir)
   const n = found.length
