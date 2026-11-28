@@ -58,3 +58,9 @@ test('categories.json is tidy', () => {
     for (const p of all) assert.match(p, /^(@[a-z0-9._-]+\/([a-z0-9._-]+|\*)|[a-z0-9._-]+)$/, `${c.name}: weird name ${p}`)
   }
 })
+
+test('package.json saved with a BOM (hi, Notepad)', () => {
+  const r = run(project('﻿' + JSON.stringify({ dependencies: { yup: '1', zod: '3' } })))
+  assert.equal(r.status, 1)
+  assert.match(r.stdout, /validation\s+zod, yup/)
+})
