@@ -12,6 +12,7 @@ Finds the dependencies in your `package.json` that do the same job as one you al
 ```sh
 npx we-have-it-at-home              # current folder
 npx we-have-it-at-home path/to/app
+npx we-have-it-at-home --json      # same thing, for scripts
 ```
 
 It reads `dependencies`, `devDependencies` and `optionalDependencies`, checks them against [categories.json](categories.json) (around 80 jobs, from dates to drag and drop) and also looks for lockfiles from different package managers in the same folder.

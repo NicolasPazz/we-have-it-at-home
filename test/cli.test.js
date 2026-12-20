@@ -64,3 +64,16 @@ test('package.json saved with a BOM (hi, Notepad)', () => {
   assert.equal(r.status, 1)
   assert.match(r.stdout, /validation\s+zod, yup/)
 })
+
+test('--json prints what it found, same exit codes', () => {
+  const r = run('--json', project({ name: 'app', dependencies: { dayjs: '1', 'date-fns': '3' } }, ['yarn.lock', 'bun.lock']))
+  assert.equal(r.status, 1)
+  const out = JSON.parse(r.stdout)
+  assert.equal(out.name, 'app')
+  assert.deepEqual(out.found.map(f => [f.category, f.packages]), [['dates', ['dayjs', 'date-fns']], ['lockfiles', ['yarn.lock', 'bun.lock']]])
+  assert.ok(out.found.every(f => typeof f.quip === 'string'))
+  const clean = run(project({ name: 'ok', dependencies: { react: '19' } }), '--json')
+  assert.equal(clean.status, 0)
+  assert.deepEqual(JSON.parse(clean.stdout), { name: 'ok', found: [] })
+  assert.match(run('--help').stdout, /--json/)
+})

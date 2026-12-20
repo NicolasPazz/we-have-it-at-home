@@ -9,6 +9,7 @@ dependencies that do the same job as one you already have.
 Also complains about lockfiles from different package managers.
 Exits with 1 when it finds something, so it works in CI too.
 
+      --json      print the result as JSON (no colors, no emoji)
   -h, --help      show this
   -v, --version   show the version`
 
@@ -40,6 +41,8 @@ function main(args) {
     console.log(read(new URL('package.json', here)).version)
     return 0
   }
+  const json = args.includes('--json')
+  args = args.filter(a => a !== '--json')
   const flag = args.find(a => a.startsWith('-'))
   if (flag) return fail(`unknown option ${flag}\n\n${usage}`)
   if (args.length > 1) return fail('one folder at a time, please')
@@ -69,6 +72,10 @@ function main(args) {
 
   const name = typeof pkg.name === 'string' && pkg.name ? pkg.name : basename(dir)
   const n = found.length
+  if (json) {
+    console.log(JSON.stringify({ name, found: found.map(f => ({ category: f.name, packages: f.hits, quip: f.quip })) }, null, 2))
+    return n ? 1 : 0
+  }
   if (!n) {
     console.log(`${emoji ? '✨' : '*'} ${bold(name)}: one of everything. Mom is proud.`)
   } else {
