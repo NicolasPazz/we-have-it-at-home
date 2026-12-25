@@ -27,6 +27,12 @@ It doesn't uninstall anything. It points, you decide who stays.
 
 No dependencies, Node 18 or newer. `NO_COLOR=1` turns the colors off. In Git Bash it skips the emoji, because mintty draws them as little boxes.
 
+## Monorepos
+
+If the root `package.json` has `workspaces` (npm, yarn, bun) or there's a `pnpm-workspace.yaml`, it checks the root and every package in there, one block per package. With `--json` they show up under `packages`.
+
+Only the simple globs: `packages/*`, `apps/web`, `tools/**`, `!packages/legacy`.
+
 ## In CI
 
 Since it exits with 1, the build fails when a duplicate sneaks in:

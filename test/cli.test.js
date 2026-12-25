@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -76,4 +76,44 @@ test('--json prints what it found, same exit codes', () => {
   assert.equal(clean.status, 0)
   assert.deepEqual(JSON.parse(clean.stdout), { name: 'ok', found: [] })
   assert.match(run('--help').stdout, /--json/)
+})
+
+function tree(files) {
+  const dir = mkdtempSync(join(tmpdir(), 'home-'))
+  for (const [f, body] of Object.entries(files)) {
+    mkdirSync(join(dir, f, '..'), { recursive: true })
+    writeFileSync(join(dir, f), typeof body === 'string' ? body : JSON.stringify(body))
+  }
+  return dir
+}
+
+test('workspaces: checks the root and every package', () => {
+  const dir = tree({
+    'package.json': { name: 'mono', workspaces: ['packages/*'], devDependencies: { eslint: '9' } },
+    'packages/a/package.json': { name: 'a', dependencies: { dayjs: '1', 'date-fns': '3' } },
+    'packages/b/package.json': { name: 'b', dependencies: { react: '19' } },
+    'packages/node_modules/z/package.json': { name: 'z', dependencies: { axios: '1', ky: '1' } },
+  })
+  const r = run(dir)
+  assert.equal(r.status, 1)
+  assert.match(r.stdout, /mono: one of everything/)
+  assert.match(r.stdout, /a: 1 thing we already have at home\s+dates\s+dayjs, date-fns/)
+  assert.match(r.stdout, /b: one of everything/)
+  assert.doesNotMatch(r.stdout, /http|Heads up/)
+  const out = JSON.parse(run('--json', dir).stdout)
+  assert.deepEqual(out.packages.map(p => [p.name, p.path, p.found.length]), [['a', 'packages/a', 1], ['b', 'packages/b', 0]])
+})
+
+test('pnpm-workspace.yaml, with exclusions', () => {
+  const dir = tree({
+    'package.json': { name: 'p' },
+    'pnpm-workspace.yaml': "packages:\n  - 'apps/*' # all of them\n  - \"!apps/old\"\nonlyBuiltDependencies:\n  - esbuild\n",
+    'apps/web/package.json': { name: 'web', dependencies: { axios: '1', ky: '1' } },
+    'apps/old/package.json': { name: 'old', dependencies: { moment: '2', dayjs: '1' } },
+  })
+  const r = run(dir)
+  assert.equal(r.status, 1)
+  assert.match(r.stdout, /web: 1 thing/)
+  assert.doesNotMatch(r.stdout, /old|dates/)
+  assert.equal(run(tree({ 'package.json': { workspaces: { packages: ['libs/*'] } }, 'libs/x/package.json': '{ nope' })).status, 2)
 })
